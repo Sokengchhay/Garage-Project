@@ -1,0 +1,49 @@
+.heroVisual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(155deg, #1b2130 0%, #0a0c10 70%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: fadeIn 1s var(--ease) 0.3s both;
+}
+.heroVisual::before {
+  content: "";
+  position: absolute;
+  width: 220%;
+  height: 60px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--red) 40%,
+    var(--red) 60%,
+    transparent
+  );
+  transform: rotate(-24deg);
+  bottom: 8%;
+  opacity: 0.9;
+  filter: blur(1px);
+}
+.heroVisual i {
+  position: relative;
+  font-size: 9rem;
+  color: rgba(255, 255, 255, 0.9);
+  z-index: 2;
+  text-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+.heroImage {
+  object-fit: cover;
+  z-index: 1;
+}
+.tag {
+  position: absolute;
+  bottom: 22px;
+  left: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #7c8493;
+  z-index: 2;
+}

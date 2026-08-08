@@ -1,0 +1,18 @@
+.center {
+  text-align: center;
+  margin-top: 44px;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .whyGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

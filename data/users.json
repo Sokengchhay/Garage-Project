@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@goodby3.com",
+    "password": "$2b$12$mVrKgVUAcbZ8IZX.UAQpmOYkZzBsZx9yTBeSONktKyYb5MjtteLAe",
+    "role": "admin",
+    "createdAt": "2026-08-06T20:07:45.302Z"
+  },
+  {
+    "id": 2,
+    "username": "David",
+    "email": "engchaysok@gmail.com",
+    "password": "$2b$12$tRrMZGScFtu6V.3gmsjB5efcLKwbvxHh.CG9ltwSHMC.8l4RcE.G2",
+    "role": "user",
+    "createdAt": "2026-08-06T20:18:37.792Z"
+  }
+]

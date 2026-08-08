@@ -1,0 +1,49 @@
+[
+  {
+    "id": 1,
+    "userId": 2,
+    "username": "David",
+    "title": "Installation Service",
+    "message": "fafafafafa",
+    "status": "Completed",
+    "createdAt": "2026-08-06T20:19:25.070Z",
+    "adminReply": "Done"
+  },
+  {
+    "id": 2,
+    "userId": 2,
+    "username": "David",
+    "title": "Product Purchase / Order",
+    "message": "I love you too",
+    "fullName": "ENGCHHAY SOK",
+    "phone": "08627332",
+    "email": "sokengchhay2019@gmail.com",
+    "carBrand": "Toyota",
+    "carModel": "GR86",
+    "vehicleYear": "2023",
+    "serviceNeeded": "Product Purchase / Order",
+    "budget": "Under $200",
+    "status": "Processing",
+    "createdAt": "2026-08-06T20:28:42.172Z",
+    "adminReply": "not done"
+  },
+  {
+    "id": 3,
+    "userId": 2,
+    "username": "David",
+    "title": "Product Purchase / Order",
+    "message": "Hello hi cscsssscs",
+    "fullName": "ENGCHHAY SOK",
+    "phone": "08627332",
+    "email": "sokengchhay2019@gmail.com",
+    "productName": "Fored",
+    "carBrand": "Toyota",
+    "carModel": "GR86",
+    "vehicleYear": "2023",
+    "serviceNeeded": "Product Purchase / Order",
+    "budget": "Under $200",
+    "status": "Pending",
+    "createdAt": "2026-08-07T18:26:13.539Z",
+    "adminReply": ""
+  }
+]

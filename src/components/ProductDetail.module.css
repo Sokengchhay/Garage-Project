@@ -1,0 +1,99 @@
+.pdLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: flex-start;
+}
+.pdMedia {
+  aspect-ratio: 1/1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  position: sticky;
+  top: 110px;
+}
+.productImage {
+  object-fit: cover;
+}
+.pdCat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.pdTitle {
+  margin: 10px 0 16px;
+}
+.pdPrice {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+.pdDesc {
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+.specSheet {
+  border: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+.specRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.specRow:last-child {
+  border-bottom: none;
+}
+.specRow span:first-child {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.specRow span:last-child {
+  font-weight: 600;
+  color: var(--dark);
+}
+.fitTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+.fitTags span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 7px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.pdActions {
+  display: flex;
+  gap: 14px;
+}
+
+@media (max-width: 1024px) {
+  .pdLayout {
+    grid-template-columns: 1fr;
+  }
+  .pdMedia {
+    position: static;
+    aspect-ratio: 16/9;
+  }
+}
+
+@media (max-width: 640px) {
+  .pdActions {
+    flex-direction: column;
+  }
+}

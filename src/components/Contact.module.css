@@ -1,0 +1,165 @@
+/* ---- Layout (shared by the contact page + form) ---- */
+.contactLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 48px;
+}
+
+.contactInfoCard {
+  background: var(--dark);
+  color: #c6cbd6;
+  padding: 34px 28px;
+  margin-bottom: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.contactInfoCard i {
+  color: var(--red);
+  font-size: 1.3rem;
+  margin-top: 3px;
+}
+.contactInfoCard h4 {
+  color: var(--white);
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+.contactInfoCard p {
+  font-size: 0.88rem;
+  color: #9ca3af;
+}
+.contactInfoCard a:hover {
+  color: var(--red);
+}
+
+.hoursTable {
+  width: 100%;
+  margin-top: 6px;
+}
+.hoursTable tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hoursTable td {
+  padding: 8px 0;
+  font-size: 0.86rem;
+}
+.hoursTable td:last-child {
+  text-align: right;
+  color: var(--white);
+  font-family: var(--font-mono);
+}
+
+.mapEmbed {
+  width: 100%;
+  height: 340px;
+  border: 0;
+  margin-top: 8px;
+  filter: grayscale(0.3) contrast(1.05);
+}
+
+/* ---- Form ---- */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.full {
+  grid-column: 1 / -1;
+}
+.field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+.req {
+  color: var(--red);
+}
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 13px 16px;
+  font-size: 0.94rem;
+  color: var(--text);
+  transition: border-color 0.2s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--red);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.errorMsg {
+  font-size: 0.78rem;
+  color: var(--red);
+  display: none;
+}
+.invalid input,
+.invalid select,
+.invalid textarea {
+  border-color: var(--red);
+}
+.invalid .errorMsg {
+  display: block;
+}
+
+.formNote {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.submitError {
+  color: var(--red);
+  font-size: 0.86rem;
+  margin-top: 12px;
+}
+.formSuccess {
+  display: none;
+  background: #0e3b1f;
+  color: #b7f0c5;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  font-size: 0.92rem;
+  align-items: center;
+  gap: 12px;
+}
+.formSuccess.show {
+  display: flex;
+}
+
+/* Loading spinner for form submit */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin-slow 0.7s linear infinite;
+}
+
+@media (max-width: 1024px) {
+  .contactLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  .formGrid .full {
+    grid-column: 1;
+  }
+}

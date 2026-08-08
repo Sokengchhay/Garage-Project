@@ -1,0 +1,560 @@
+/* ==========================================================================
+   GLOBALS — design tokens, reset, cross-cutting design-system utilities,
+   and keyframes. Component/page-specific styling lives in *.module.css.
+
+   What stays global (and why):
+   - :root tokens — CSS variables can't be meaningfully module-scoped.
+   - reset + base element styles.
+   - utility/design-system classes used as literal strings across many
+     components (.container, .btn*, .grid*, .section*, .eyebrow, .chamfer,
+     .tone-*, .cta-band, .page-header, .tread).
+   - .reveal / .in — toggled by the ScrollReveal client component via JS.
+   - @keyframes — referenced by name from several modules.
+   ========================================================================== */
+
+:root {
+  /* ---- Color tokens ---- */
+  --red: #e10600;
+  --red-dark: #a80500;
+  --red-glow: rgba(225, 6, 0, 0.35);
+  --dark: #111827;
+  --asphalt: #0a0c10;
+  --bg: #f8f9fa;
+  --panel: #ffffff;
+  --text: #333333;
+  --muted: #6b7280;
+  --line: #e4e6ea;
+  --white: #ffffff;
+
+  /* ---- Type tokens (next/font variables injected on <html>) ---- */
+  --font-display: var(--font-poppins), "Poppins", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", "Courier New", monospace;
+
+  /* ---- Chamfer (signature cut-corner) ---- */
+  --cut: 18px;
+  --cut-sm: 10px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- Chamfer utility: clips one or more corners like cut sheet metal ---- */
+.chamfer {
+  clip-path: polygon(
+    var(--cut) 0%,
+    100% 0%,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0% 100%,
+    0% var(--cut)
+  );
+}
+.chamfer-sm {
+  clip-path: polygon(
+    var(--cut-sm) 0%,
+    100% 0%,
+    100% calc(100% - var(--cut-sm)),
+    calc(100% - var(--cut-sm)) 100%,
+    0% 100%,
+    0% var(--cut-sm)
+  );
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+}
+h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+}
+h3 {
+  font-size: 1.3rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--red);
+  transform: skewX(-20deg);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+.section-head.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.section-head p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-top: 14px;
+}
+
+.section {
+  padding: 96px 0;
+  position: relative;
+}
+.section.tight {
+  padding: 64px 0;
+}
+.section.dark {
+  background: var(--dark);
+  color: #c6cbd6;
+}
+.section.dark h2,
+.section.dark h3 {
+  color: var(--white);
+}
+.section.asphalt {
+  background: var(--asphalt);
+  color: #9ca3af;
+}
+.section.asphalt h2,
+.section.asphalt h3 {
+  color: var(--white);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  padding: 15px 30px;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease),
+    background 0.25s var(--ease);
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+  clip-path: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
+.btn-primary:hover {
+  background: var(--red-dark);
+  box-shadow: 0 10px 30px var(--red-glow);
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background: var(--dark);
+  color: var(--white);
+  clip-path: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
+.btn-dark:hover {
+  background: #1f2937;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  clip-path: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
+.btn-outline:hover {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--dark);
+  border: 2px solid var(--dark);
+  clip-path: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
+.btn-outline-dark:hover {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.btn-block {
+  width: 100%;
+}
+.btn-sm {
+  padding: 11px 20px;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   GRID
+   ========================================================================== */
+
+.grid {
+  display: grid;
+  gap: 28px;
+}
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* palette rotation for placeholder media panels (shared by products + gallery) */
+.tone-1 {
+  background: linear-gradient(150deg, #1f2733, #0a0c10);
+}
+.tone-2 {
+  background: linear-gradient(150deg, #2a1414, #0a0c10);
+}
+.tone-3 {
+  background: linear-gradient(150deg, #1b2130, #111827);
+}
+.tone-4 {
+  background: linear-gradient(150deg, #241a12, #0a0c10);
+}
+
+/* ==========================================================================
+   TREAD DIVIDER (signature)
+   ========================================================================== */
+
+.tread {
+  height: 14px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--red) 0 8px,
+    var(--red-dark) 8px 16px
+  );
+}
+
+/* ==========================================================================
+   HERO STRIPES (shared decorative layer — hero + interior page headers)
+   ========================================================================== */
+
+.hero-stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+      -15deg,
+      transparent 0 120px,
+      rgba(225, 6, 0, 0.05) 120px 124px
+    ),
+    radial-gradient(
+      1100px 600px at 82% 20%,
+      rgba(225, 6, 0, 0.18),
+      transparent 60%
+    );
+  pointer-events: none;
+  animation: drift 14s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   PAGE HEADER (interior pages)
+   ========================================================================== */
+
+.page-header {
+  background: var(--asphalt);
+  color: var(--white);
+  padding: 158px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header h1 {
+  color: var(--white);
+}
+.page-header .breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 14px;
+  letter-spacing: 0.04em;
+}
+.page-header .breadcrumb a:hover {
+  color: var(--red);
+}
+.page-header .breadcrumb .sep {
+  margin: 0 8px;
+  color: #444b58;
+}
+
+/* ==========================================================================
+   CTA BAND
+   ========================================================================== */
+
+.cta-band {
+  background: var(--red);
+  color: var(--white);
+  padding: 64px 0;
+}
+.cta-band .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.cta-band h2 {
+  color: var(--white);
+  font-size: 1.9rem;
+}
+.cta-band p {
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 8px;
+}
+.cta-band .actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL (JS-controlled — class toggled by ScrollReveal component)
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   KEYFRAMES (referenced by name from component modules)
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(-6%);
+  }
+  50% {
+    transform: translateX(6%);
+  }
+  100% {
+    transform: translateX(-6%);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(225, 6, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — overrides for global classes only.
+   (Component-specific responsive rules live in each module.)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 18px;
+  }
+  .section {
+    padding: 64px 0;
+  }
+  .section.tight {
+    padding: 44px 0;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    padding: 128px 0 48px;
+  }
+
+  .cta-band .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cta-band .actions {
+    width: 100%;
+    justify-content: center;
+  }
+  .cta-band .actions .btn {
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

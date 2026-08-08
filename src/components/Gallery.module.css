@@ -1,0 +1,144 @@
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.gitem {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 2.2rem;
+}
+.gitem::after {
+  content: attr(data-title);
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 14px 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--white);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.75), transparent);
+  transform: translateY(100%);
+  transition: transform 0.3s var(--ease);
+}
+.gitem:hover::after {
+  transform: translateY(0);
+}
+.gitem:hover {
+  transform: scale(1.02);
+}
+/* Photo tiles (home preview) fill the square */
+.galleryImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease);
+}
+.gitem:hover .galleryImage {
+  transform: scale(1.05);
+}
+
+/* ---- Lightbox ---- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.94);
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightboxInner {
+  position: relative;
+  width: min(760px, 100%);
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 4rem;
+}
+.lightboxImage {
+  object-fit: contain;
+}
+.lightboxCaption {
+  position: absolute;
+  bottom: -46px;
+  left: 0;
+  font-family: var(--font-mono);
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+.lightboxClose,
+.lightboxPrev,
+.lightboxNext {
+  position: absolute;
+  color: var(--white);
+  font-size: 1.3rem;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.2s;
+}
+.lightboxClose:hover,
+.lightboxPrev:hover,
+.lightboxNext:hover {
+  background: var(--red);
+}
+.lightboxClose {
+  top: -60px;
+  right: 0;
+}
+.lightboxPrev {
+  left: -60px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.lightboxNext {
+  right: -60px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1024px) {
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .lightbox {
+    padding: 20px;
+  }
+  .lightboxPrev,
+  .lightboxNext {
+    display: none;
+  }
+  .lightboxClose {
+    top: -54px;
+    right: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+  }
+}

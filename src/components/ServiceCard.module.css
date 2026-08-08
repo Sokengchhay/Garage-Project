@@ -1,0 +1,46 @@
+.cardService {
+  background: var(--dark);
+  color: #c6cbd6;
+  padding: 34px 28px;
+  position: relative;
+  border-top: 3px solid var(--red);
+  transition: transform 0.3s var(--ease);
+}
+.cardService:hover {
+  transform: translateY(-6px);
+}
+.num {
+  font-family: var(--font-mono);
+  color: var(--red);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+}
+.cardService i {
+  font-size: 1.8rem;
+  color: var(--red);
+  margin: 16px 0;
+}
+.cardService h3 {
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.cardService ul {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cardService ul li {
+  font-size: 0.86rem;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.cardService ul li i {
+  font-size: 0.7rem;
+  color: var(--red);
+  margin: 5px 0 0;
+}
+.cardService :global(.btn) {
+  margin-top: 22px;
+}

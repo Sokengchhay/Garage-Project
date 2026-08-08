@@ -1,0 +1,32 @@
+{
+  "name": "goodby3-garage-next",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GooDBy3 Garage — premium car accessories & custom modification (Next.js + TypeScript + CSS Modules)",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c magenta,cyan \"node server.js\" \"next dev\"",
+    "dev:web": "next dev",
+    "api": "node server.js",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "next": "15.1.6",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "concurrently": "^10.0.4",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "15.1.6",
+    "typescript": "^5.7.3"
+  }
+}
